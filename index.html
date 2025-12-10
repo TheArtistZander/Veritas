@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Veritas — Vigilante Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0b;
+    --panel:#111111;
+    --muted:#a8a8a8;
+    --accent:#b1001e;
+    --glass: rgba(255,255,255,0.03);
+    --max-w:1100px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto;
+    background:
+      radial-gradient(1200px 400px at 10% 10%, rgba(177,0,30,0.06), transparent 10%),
+      linear-gradient(180deg,#050505 0%, #0f0f0f 100%);
+    color:#eaeaea;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.5;
+  }
+
+  .wrap{max-width:var(--max-w);margin:40px auto;padding:28px}
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;margin-bottom:28px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:14px;
+  }
+  .logo{
+    width:60px;height:60px;border-radius:12px;
+    background:linear-gradient(180deg,var(--accent),#730012);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 6px 28px rgba(177,0,30,0.18), inset 0 -6px 14px rgba(0,0,0,0.35);
+    font-family:'Oswald',sans-serif;font-weight:700;color:white;
+    letter-spacing:1px;font-size:20px;
+  }
+  h1{font-family:'Oswald',sans-serif;margin:0;font-size:28px;letter-spacing:1px}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600;font-size:13px}
+  nav a.cta{background:var(--accent);padding:10px 14px;border-radius:8px;color:white;margin-left:22px}
+
+  .hero{
+    display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start;
+    margin-top:14px;
+  }
+
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.03);
+  }
+
+  .hero-left h2{font-family:'Oswald',sans-serif;font-size:22px;margin:0 0 8px 0}
+  .tagline{font-size:16px;color:#fff;margin:6px 0 18px 0}
+  .big-cta{display:inline-block;padding:14px 18px;background:var(--accent);border-radius:10px;color:white;font-weight:700;text-decoration:none}
+
+  .abilities{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .ability{background:var(--glass);padding:12px;border-radius:10px;font-weight:600;color:var(--muted);font-size:13px}
+
+  .panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .muted{color:var(--muted);font-size:13px}
+
+  .quick{
+    position:sticky;top:28px;
+  }
+  .quick .badge{display:block;background:rgba(177,0,30,0.12);color:var(--accent);padding:8px 10px;border-radius:8px;font-weight:700;text-align:center;margin-bottom:14px}
+
+  .contact-btn{display:block;text-align:center;background:#111;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);text-decoration:none;color:#eaeaea;font-weight:700}
+  .contact-secondary{display:block;text-align:center;padding:12px;border-radius:10px;border:1px dashed rgba(255,255,255,0.04);margin-top:10px;text-decoration:none;color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .service{padding:14px;background:rgba(255,255,255,0.02);border-radius:10px;border:1px solid rgba(255,255,255,0.025)}
+  .service h4{margin:0 0 8px 0;font-family:'Oswald',sans-serif;font-size:15px}
+  .service p{margin:0;color:var(--muted);font-size:13px}
+
+  .case{border-left:3px solid rgba(177,0,30,0.9);padding:12px 14px;background:rgba(255,255,255,0.01);border-radius:8px}
+  .case .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+
+  .code{background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:16px;border-radius:10px}
+  .rules{display:flex;gap:10px;flex-direction:column}
+
+  form{display:flex;flex-direction:column;gap:10px}
+  input,textarea,select{
+    background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:#eaeaea;
+  }
+  textarea{min-height:120px;resize:vertical}
+  .row{display:flex;gap:10px}
+  .small{flex:1}
+
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
+
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr; }
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">V</div>
+        <div>
+          <h1>Veritas</h1>
+          <div class="sub">Vigilante Services — Psychic Intuition • Truth Detection • Shadow Operations</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#cases">Case Files</a>
+        <a href="#contact" class="cta">Request Assistance</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card hero-left">
+        <div class="panel-heading">
+          <div>
+            <h2>When lies hide in the shadows, I bring the truth to light.</h2>
+            <div class="muted">Operating quietly in your city. Anonymous intake. Precision-focused operations.</div>
+          </div>
+          <div style="text-align:right">
+            <div class="muted">OPERATING ZONE</div>
+            <div style="font-weight:700;margin-top:6px">Your Region • Shadow Ops</div>
+          </div>
+        </div>
+
+        <p class="tagline">I am not law enforcement. I am not a mercenary. I am Veritas — a psychic sentinel who detects hidden threats, uncovers truths, and protects the vulnerable from unseen dangers.</p>
+
+        <div style="margin-top:12px">
+          <a class="big-cta" href="#contact">Anonymous Intake</a>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="muted">Signature Capabilities</div>
+          <div class="abilities" style="margin-top:10px">
+            <div class="ability">Psychic Intuition & Threat Recognition</div>
+            <div class="ability">Truth Detection & Pattern Analysis</div>
+            <div class="ability">Shadow & Field Operations</div>
+            <div class="ability">Digital Footprint Reconstruction</div>
+            <div class="ability">Evidence Documentation & Recovery</div>
+            <div class="ability">Anonymous Support & Intervention</div>
+          </div>
+        </div>
+
+        <hr style="margin:20px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <div id="services" class="panel">
+          <div class="panel-heading"><h3 style="margin:0">Services</h3><div class="muted">Real, actionable operations</div></div>
+          <div class="grid">
+            <div class="service">
+              <h4>Protection</h4>
+              <p>Personal escort, surveillance, deterrence presence. Discreet and precise; safety-first.</p>
+            </div>
+            <div class="service">
+              <h4>Digital Vigilance</h4>
+              <p>Catfish takedowns, dox checks, impersonator detection, leak mitigation, reputation defense.</p>
+            </div>
+            <div class="service">
+              <h4>Investigations</h4>
+              <p>Missing-person leads, property tracing, pattern analysis, covert documentation for legal use.</p>
+            </div>
+            <div class="service">
+              <h4>Recovery & Retrieval</h4>
+              <p>Property retrieval coordination, civil standby logistics, secure recovery operations.</p>
+            </div>
+          </div>
+        </div>
+
+        <hr style="margin:20px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <div id="cases">
+          <div class="panel-heading"><h3 style="margin:0">Case Files (redacted)</h3><div class="muted">Stylized summaries — real results.</div></div>
+
+          <div style="display:grid;gap:10px;margin-top:10px">
+            <div class="case">
+              <div class="meta">Case #014 — Harassment Mitigation • 72 hours</div>
+              <div><strong>Outcome:</strong> Tracked source, collected timestamped evidence, visible deterrence implemented. Escalation prevented.</div>
+            </div>
+
+            <div class="case">
+              <div class="meta">Case #022 — Lost Signal / Missing Adult • 48 hours</div>
+              <div><strong>Outcome:</strong> Digital trail reconstruction + in-person check; subject located safe and returned to family.</div>
+            </div>
+
+            <div class="case">
+              <div class="meta">Case #031 — Property Retrieval • Court-led civil standby</div>
+              <div><strong>Outcome:</strong> Coordinated with legal counsel and sheriff; belongings recovered without incident.</div>
+            </div>
+          </div>
+        </div>
+
+        <hr style="margin:20px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <div>
+          <div class="panel-heading"><h3 style="margin:0">Moral Code</h3><div class="muted">Guiding principles that never bend.</div></div>
+          <div class="code">
+            <div class="rules">
+              <div>• I do not target minors or engage for revenge.</div>
+              <div>• I prioritize non-violent outcomes and minimize risk to innocents.</div>
+              <div>• I gather admissible evidence when possible and preserve chain-of-custody for legal use.</div>
+              <div>• I refuse jobs with political motivations or personal vendettas.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="quick card">
+        <div class="badge">ANONYMOUS INTAKE OPEN</div>
+
+        <div style="margin-bottom:12px">
+          <div style="font-size:13px;color:var(--muted)">Immediate contact</div>
+          <a class="contact-btn" href="#contact">Open Anonymous Form</a>
+          <a class="contact-secondary" href="mailto:theartistzander@gmail.com">Email (optional)</a>
+        </div>
+
+        <div style="margin-top:10px">
+          <div class="muted">Urgent?</div>
+          <div style="font-weight:700;margin-top:6px">If a life is at risk, call local emergency services first.</div>
+        </div>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <div style="margin-top:8px">
+          <div class="muted" style="font-weight:700;margin-bottom:8px">Quick intake (anonymous)</div>
+          <form id="miniIntake" onsubmit="event.preventDefault(); submitMini()">
+            <input name="subject" placeholder="Short description (eg. stalking, retrieval)" required />
+            <select name="urgency">
+              <option value="low">Low (info)</option>
+              <option value="medium">Medium (ongoing harassment)</option>
+              <option value="high">High (threat / imminent)</option>
+            </select>
+            <button type="submit" class="contact-btn" style="margin-top:6px">Submit Tip</button>
+          </form>
+          <div id="miniResult" style="margin-top:8px;color:var(--muted);font-size:13px"></div>
+        </div>
+
+      </aside>
+    </section>
+
+    <section id="contact" style="margin-top:28px" class="card">
+      <div class="panel-heading"><h3 style="margin:0">Anonymous Intake Form</h3><div class="muted">Provide as much or as little as you want. You may remain anonymous.</div></div>
+
+      <form id="fullIntake" onsubmit="event.preventDefault(); submitFull()">
+        <div class="row">
+          <input name="alias" placeholder="Alias (optional)" />
+          <input name="city" placeholder="City / Region (optional)" />
+        </div>
+
+        <textarea name="details" placeholder="Describe the situation — timelines, names (optional), threats, evidence." required></textarea>
+
+        <div class="row">
+          <select name="type" class="small">
+            <option>Harassment / Stalking</option>
+            <option>Missing Adult</option>
+            <option>Property Recovery</option>
+            <option>Digital Threat</option>
+            <option>Other</option>
+          </select>
+          <select name="urgency" class="small">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <button class="contact-btn" type="submit">Open Case (Submit)</button>
+          <button type="button" class="contact-secondary" onclick="saveDraft()">Save Draft</button>
+        </div>
+
+        <div id="result" style="margin-top:12px;color:var(--muted)"></div>
+      </form>
+    </section>
+
+    <footer>
+      Veritas — The Guardian of Hidden Truths. Shadow-made, truth-driven. <br>
+      Not a substitute for law enforcement in emergencies.
+    </footer>
+    <section id="projects" class="card" style="margin-top:28px">
+  <div class="panel-heading">
+    <h3 style="margin:0">Related Projects & Allies</h3>
+    <div class="muted">Other operations and vigilante initiatives</div>
+  </div>
+  <div class="grid" style="margin-top:10px">
+    <div class="service">
+      <h4><a href="https://theartistzander.github.io/Arizona/" target="_blank" style="color:#b1001e;text-decoration:none;">Arizona Operations</a></h4>
+      <p>Local intelligence and covert operations in the Arizona region.</p>
+    </div>
+    <div class="service">
+      <h4><a href="https://theartistzander.github.io/AZWatch/" target="_blank" style="color:#b1001e;text-decoration:none;">AZ Watch</a></h4>
+      <p>Surveillance, monitoring, and protective oversight in Arizona.</p>
+    </div>
+    <div class="service">
+      <h4><a href="https://theartistzander.github.io/Invisibilis/" target="_blank" style="color:#b1001e;text-decoration:none;">Invisibilis</a></h4>
+      <p>Shadow and digital operations — remaining unseen while uncovering hidden threats.</p>
+    </div>
+  </div>
+</section>
+
+  </div>
+
+<script>
+  function submitMini(){
+    const f = document.getElementById('miniIntake');
+    const subject = f.subject.value;
+    const urgency = f.urgency.value;
+    document.getElementById('miniResult').innerText = 'Tip recorded locally. You will receive a secure token (demo) — keep it for updates.';
+    f.reset();
+    console.log('miniTip:', {subject, urgency, ts: Date.now()});
+  }
+
+  function submitFull(){
+    const f = document.getElementById('fullIntake');
+    const data = {
+      alias: f.alias.value||'anonymous',
+      city: f.city.value||'unknown',
+      details: f.details.value,
+      type: f.type.value,
+      urgency: f.urgency.value,
+      ts: new Date().toISOString()
+    };
+    document.getElementById('result').innerText = 'Case opened (demo). An operator will respond with next steps if action is appropriate.';
+    f.reset();
+    console.log('fullIntake:', data);
+  }
+
+  function saveDraft(){
+    const f = document.getElementById('fullIntake');
+    const draft = {
+      alias: f.alias.value,
+      city: f.city.value,
+      details: f.details.value
+    };
+    localStorage.setItem('nw_draft', JSON.stringify(draft));
+    document.getElementById('result').innerText = 'Draft saved to this browser.';
+  }
+
+  (function loadDraft(){
+    try{
+      const raw = localStorage.getItem('nw_draft');
+      if(!raw) return;
+      const d = JSON.parse(raw);
+      const f = document.getElementById('fullIntake');
+      if(f){
+        f.alias.value = d.alias||'';
+        f.city.value = d.city||'';
+        f.details.value = d.details||'';
+      }
+    }catch(e){}
+  })();
+</script>
+</body>
+</html>
